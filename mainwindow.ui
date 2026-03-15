@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>684</width>
+    <height>606</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+border-image: url(:/new/prefix1/timg.jpg);
+
+
+
+</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QGridLayout" name="gridLayout_2">
+    <item row="0" column="0" colspan="5">
+     <widget class="QLabel" name="label_7">
+      <property name="minimumSize">
+       <size>
+        <width>641</width>
+        <height>121</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/new/prefix1/niao.jpg);
+font: 68pt &quot;方正舒体&quot;;
+</string>
+      </property>
+      <property name="text">
+       <string>图书馆管理系统</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="0" rowspan="2" colspan="2">
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_4">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>当前用户：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="userlabel">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>系统日期：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_2">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>系统日期：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="datelabel">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>系统日期：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_3">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>系统时间：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLabel" name="timelabel">
+        <property name="styleSheet">
+         <string notr="true">font: 10pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>系统日期：</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item row="1" column="2">
+     <widget class="QLabel" name="label_8">
+      <property name="styleSheet">
+       <string notr="true">font: 24pt &quot;华文彩云&quot;;</string>
+      </property>
+      <property name="text">
+       <string>系统功能：</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="2" rowspan="2">
+     <widget class="QPushButton" name="stackbutton">
+      <property name="minimumSize">
+       <size>
+        <width>141</width>
+        <height>111</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+font: 22pt &quot;华文琥珀&quot;;</string>
+      </property>
+      <property name="text">
+       <string>书库管理</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="3" rowspan="2">
+     <widget class="QPushButton" name="borrowButton">
+      <property name="minimumSize">
+       <size>
+        <width>140</width>
+        <height>111</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+font: 22pt &quot;华文琥珀&quot;;
+</string>
+      </property>
+      <property name="text">
+       <string>图书借阅</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="4" rowspan="2">
+     <widget class="QPushButton" name="userbutton">
+      <property name="minimumSize">
+       <size>
+        <width>140</width>
+        <height>111</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 22pt &quot;华文琥珀&quot;;</string>
+      </property>
+      <property name="text">
+       <string>用户管理</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="0">
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>93</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="3" column="1">
+     <spacer name="verticalSpacer_2">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>93</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="4" column="0">
+     <widget class="QLabel" name="label">
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 22pt &quot;华文彩云&quot;;</string>
+      </property>
+      <property name="text">
+       <string>超期30天名单</string>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="2" colspan="3">
+     <widget class="QTableWidget" name="thirtytable">
+      <property name="minimumSize">
+       <size>
+        <width>294</width>
+        <height>132</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">ground-color:rgb(255, 255, 255);</string>
+      </property>
+      <column>
+       <property name="text">
+        <string>书号</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>书名</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>借书人</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>借阅时间</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>电话</string>
+       </property>
+      </column>
+     </widget>
+    </item>
+    <item row="5" column="0">
+     <layout class="QGridLayout" name="gridLayout_3">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_5">
+        <property name="styleSheet">
+         <string notr="true">font: 22pt &quot;华文彩云&quot;;</string>
+        </property>
+        <property name="text">
+         <string>借阅历史分析</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_6">
+        <property name="styleSheet">
+         <string notr="true">font: 14pt &quot;华文彩云&quot;;</string>
+        </property>
+        <property name="text">
+         <string>专业：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QComboBox" name="major">
+        <property name="styleSheet">
+         <string notr="true">font: 13pt &quot;楷体&quot;;</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>计算机</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>数学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>化工</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>机械</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>材料</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>动画</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>教育</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>精仪</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>建筑</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>理学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>文学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>马克思</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>药学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>生命科学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>环境科学</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>软件</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>求是</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QPushButton" name="his">
+        <property name="styleSheet">
+         <string notr="true">
+font: 14pt &quot;楷体&quot;;</string>
+        </property>
+        <property name="text">
+         <string>查询</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item row="5" column="2" colspan="3">
+     <widget class="QTableWidget" name="histable">
+      <property name="minimumSize">
+       <size>
+        <width>294</width>
+        <height>73</height>
+       </size>
+      </property>
+      <column>
+       <property name="text">
+        <string>专业</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>书名</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>借阅次数</string>
+       </property>
+      </column>
+     </widget>
+    </item>
+   </layout>
+   <zorder>stackbutton</zorder>
+   <zorder>label_7</zorder>
+   <zorder>borrowButton</zorder>
+   <zorder>userbutton</zorder>
+   <zorder>label</zorder>
+   <zorder>thirtytable</zorder>
+   <zorder>histable</zorder>
+   <zorder>label_8</zorder>
+   <zorder>verticalSpacer</zorder>
+   <zorder>verticalSpacer_2</zorder>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>684</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>设置</string>
+    </property>
+    <addaction name="quit_2"/>
+    <addaction name="logout_2"/>
+   </widget>
+   <addaction name="menu"/>
+  </widget>
+  <action name="logout">
+   <property name="text">
+    <string>退出登录</string>
+   </property>
+  </action>
+  <action name="quit">
+   <property name="text">
+    <string>退出系统</string>
+   </property>
+  </action>
+  <action name="quit_2">
+   <property name="text">
+    <string>退出系统</string>
+   </property>
+  </action>
+  <action name="logout_2">
+   <property name="text">
+    <string>退出登录</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>

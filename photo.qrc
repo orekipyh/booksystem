@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>bai.jpg</file>
+        <file>book.ico</file>
+        <file>book.jpg</file>
+        <file>fen.jpg</file>
+        <file>niao.jpg</file>
+        <file>timg.jpg</file>
+    </qresource>
+</RCC>

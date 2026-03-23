@@ -16,5 +16,6 @@ int main(int argc, char *argv[])
         w.initSystem(l.reIndex());
         return a.exec();
     }
-
+    else
+        return -1;
 }

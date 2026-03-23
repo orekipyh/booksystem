@@ -51,13 +51,14 @@ static constexpr auto qt_meta_stringdata_CLASSBookborrowENDCLASS = QtMocHelpers:
     "queryStr",
     "doShowBorrowArea",
     "doShowBackResult",
+    "showWarning",
     "doShowBackAera",
     "doBackButton",
     "doShowQueryResult"
 );
 #else  // !QT_MOC_HAS_STRING_DATA
 struct qt_meta_stringdata_CLASSBookborrowENDCLASS_t {
-    uint offsetsAndSizes[30];
+    uint offsetsAndSizes[32];
     char stringdata0[11];
     char stringdata1[13];
     char stringdata2[1];
@@ -70,9 +71,10 @@ struct qt_meta_stringdata_CLASSBookborrowENDCLASS_t {
     char stringdata9[9];
     char stringdata10[17];
     char stringdata11[17];
-    char stringdata12[15];
-    char stringdata13[13];
-    char stringdata14[18];
+    char stringdata12[12];
+    char stringdata13[15];
+    char stringdata14[13];
+    char stringdata15[18];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_CLASSBookborrowENDCLASS_t::offsetsAndSizes) + ofs), len 
@@ -90,9 +92,10 @@ Q_CONSTINIT static const qt_meta_stringdata_CLASSBookborrowENDCLASS_t qt_meta_st
         QT_MOC_LITERAL(110, 8),  // "queryStr"
         QT_MOC_LITERAL(119, 16),  // "doShowBorrowArea"
         QT_MOC_LITERAL(136, 16),  // "doShowBackResult"
-        QT_MOC_LITERAL(153, 14),  // "doShowBackAera"
-        QT_MOC_LITERAL(168, 12),  // "doBackButton"
-        QT_MOC_LITERAL(181, 17)   // "doShowQueryResult"
+        QT_MOC_LITERAL(153, 11),  // "showWarning"
+        QT_MOC_LITERAL(165, 14),  // "doShowBackAera"
+        QT_MOC_LITERAL(180, 12),  // "doBackButton"
+        QT_MOC_LITERAL(193, 17)   // "doShowQueryResult"
     },
     "Bookborrow",
     "doTimeUpdate",
@@ -106,6 +109,7 @@ Q_CONSTINIT static const qt_meta_stringdata_CLASSBookborrowENDCLASS_t qt_meta_st
     "queryStr",
     "doShowBorrowArea",
     "doShowBackResult",
+    "showWarning",
     "doShowBackAera",
     "doBackButton",
     "doShowQueryResult"
@@ -120,7 +124,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSBookborrowENDCLASS[] = {
       11,       // revision
        0,       // classname
        0,    0, // classinfo
-      12,   14, // methods
+      13,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -128,18 +132,19 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSBookborrowENDCLASS[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    0,   86,    2, 0x0a,    1 /* Public */,
-       3,    0,   87,    2, 0x0a,    2 /* Public */,
-       4,    0,   88,    2, 0x0a,    3 /* Public */,
-       5,    0,   89,    2, 0x0a,    4 /* Public */,
-       6,    0,   90,    2, 0x0a,    5 /* Public */,
-       7,    0,   91,    2, 0x0a,    6 /* Public */,
-       8,    1,   92,    2, 0x0a,    7 /* Public */,
-      10,    0,   95,    2, 0x0a,    9 /* Public */,
-      11,    0,   96,    2, 0x0a,   10 /* Public */,
-      12,    0,   97,    2, 0x0a,   11 /* Public */,
-      13,    0,   98,    2, 0x0a,   12 /* Public */,
-      14,    0,   99,    2, 0x0a,   13 /* Public */,
+       1,    0,   92,    2, 0x0a,    1 /* Public */,
+       3,    0,   93,    2, 0x0a,    2 /* Public */,
+       4,    0,   94,    2, 0x0a,    3 /* Public */,
+       5,    0,   95,    2, 0x0a,    4 /* Public */,
+       6,    0,   96,    2, 0x0a,    5 /* Public */,
+       7,    0,   97,    2, 0x0a,    6 /* Public */,
+       8,    1,   98,    2, 0x0a,    7 /* Public */,
+      10,    0,  101,    2, 0x0a,    9 /* Public */,
+      11,    1,  102,    2, 0x0a,   10 /* Public */,
+      11,    0,  105,    2, 0x2a,   12 /* Public | MethodCloned */,
+      13,    0,  106,    2, 0x0a,   13 /* Public */,
+      14,    0,  107,    2, 0x0a,   14 /* Public */,
+      15,    0,  108,    2, 0x0a,   15 /* Public */,
 
  // slots: parameters
     QMetaType::Void,
@@ -150,6 +155,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSBookborrowENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void, QMetaType::QString,    9,
     QMetaType::Void,
+    QMetaType::Void, QMetaType::Bool,   12,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -186,6 +192,9 @@ Q_CONSTINIT const QMetaObject Bookborrow::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'doShowBackResult'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'doShowBackResult'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'doShowBackAera'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'doBackButton'
@@ -210,10 +219,11 @@ void Bookborrow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 5: _t->doBorrowButton(); break;
         case 6: _t->doShowSearchResult((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         case 7: _t->doShowBorrowArea(); break;
-        case 8: _t->doShowBackResult(); break;
-        case 9: _t->doShowBackAera(); break;
-        case 10: _t->doBackButton(); break;
-        case 11: _t->doShowQueryResult(); break;
+        case 8: _t->doShowBackResult((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 9: _t->doShowBackResult(); break;
+        case 10: _t->doShowBackAera(); break;
+        case 11: _t->doBackButton(); break;
+        case 12: _t->doShowQueryResult(); break;
         default: ;
         }
     }
@@ -238,13 +248,13 @@ int Bookborrow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 12)
+        if (_id < 13)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 12;
+        _id -= 13;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 12)
+        if (_id < 13)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 12;
+        _id -= 13;
     }
     return _id;
 }

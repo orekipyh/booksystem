@@ -1,37 +1,60 @@
 #ifndef STACK_H
 #define STACK_H
 
-// 引入Qt对话框头文件
 #include <QDialog>
 
-// Qt的UI命名空间，用于关联UI文件
 namespace Ui {
 class Stack;
 }
 
-// 书库管理对话框类，继承自QDialog
+/**
+ * @brief Stack - 书库管理对话框类
+ * @details 实现书籍的添加、修补和淘汰功能。只有管理员才能使用
+ */
 class Stack : public QDialog
 {
-    Q_OBJECT  // Qt的信号与槽机制宏
+    Q_OBJECT
 
 public:
-    // 构造函数，parent为父窗口指针，默认空
-    explicit Stack(QWidget *parent = 0);
-    // 析构函数
+    /**
+     * @brief 构造函数
+     * @param parent 父窗口指针
+     */
+    explicit Stack(QWidget *parent = nullptr);
+    
+    /**
+     * @brief 析构函数
+     */
     ~Stack();
-    // 初始化系统，设置当前登录用户名
+    
+    /**
+     * @brief initSystem - 初始化系统
+     * @param name 当前登录用户名
+     * @details 设置当前登录用户名并显示到界面
+     */
     void initSystem(QString name);
 
 private slots:
-    // 【添加书籍】按钮点击事件槽函数
+    /**
+     * @brief on_add_clicked - 添加书籍按钮点击事件
+     * @details 处理书籍添加逻辑
+     */
     void on_add_clicked();
-    // 【书籍修补】按钮点击事件槽函数
+    
+    /**
+     * @brief on_mend_clicked - 书籍修补按钮点击事件
+     * @details 处理书籍修补状态切换
+     */
     void on_mend_clicked();
-    // 【书籍淘汰】按钮点击事件槽函数
+    
+    /**
+     * @brief on_out_clicked - 书籍淘汰按钮点击事件
+     * @details 处理书籍淘汰逻辑
+     */
     void on_out_clicked();
 
 private:
-    Ui::Stack *ui;          // UI界面指针，关联书库管理的UI控件
+    Ui::Stack *ui;          // UI界面对象指针
     QString userName;       // 当前登录的用户名
 };
 

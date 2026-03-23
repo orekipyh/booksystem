@@ -4,147 +4,201 @@
 #include <QMessageBox>
 #include <QSize>
 
-// 用户管理对话框构造函数
+/**
+ * @brief UserM::UserM - 构造函数
+ * @param parent 父窗口指针
+ * @details 初始化用户管理对话框，设置窗口属性
+ */
 UserM::UserM(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::UserM)
 {
-    ui->setupUi(this);          // 初始化UI界面
-    setWindowTitle("用户管理"); // 设置窗口标题
-    this->resize(QSize(420, 440)); // 设置窗口大小
+    ui->setupUi(this);//把.ui文件里的模块(按钮，文本框等)加载到对象当中，让这些模块可以被代码访问和控制
+    setWindowTitle("用户管理");
+    resize(QSize(420, 440));
 }
 
-// 析构函数，释放UI指针
+/**
+ * @brief UserM::~UserM - 析构函数
+ * @details 释放UI资源
+ */
 UserM::~UserM()
 {
     delete ui;
 }
 
-// 初始化系统，设置当前显示的用户名
+/**
+ * @brief UserM::initSystem - 初始化系统
+ * @param nam 管理员用户名
+ * @details 设置当前显示的管理员用户名
+ */
 void UserM::initSystem(QString nam)
 {
     name = nam;
-    ui->man->setText(name); // 将用户名显示到界面控件
+    ui->man->setText(name);
 }
 
-// 【提交/注册】按钮点击事件 - 新增用户逻辑
+/**
+ * @brief UserM::on_submitButton_clicked - 添加用户按钮点击事件
+ * @details 验证输入，检查用户名是否已存在，执行添加用户操作
+ */
 void UserM::on_submitButton_clicked()
 {
-    QSqlQuery query, query1;
-    // 1. 创建用户表（不存在则创建）
-    query.exec("create table if not EXISTS user(\
-               id INT PRIMARY KEY AUTO_INCREMENT,\
-               name VARCHAR(20) NOT NULL,\
-               passwd VARCHAR(20) NOT NULL,\
-               phone VARCHAR(11))");
+    // 检查用户名是否已存在
+    QSqlQuery checkQuery;
+    checkQuery.prepare("SELECT * FROM user WHERE name=?");
+    checkQuery.bindValue(0, ui->nameEdit->text());
+    checkQuery.exec();
+    
+    // 验证用户名
+    if (ui->nameEdit->text().isEmpty()) {
+        QMessageBox::warning(this, "提示", "用户名不能为空！");
+        ui->nameEdit->setFocus();
+        return;
+    }
 
-        // 2. 检查用户名是否已存在
-        query.prepare("select * from user where name=?");
-    query.addBindValue(ui->nameEdit->text());
-    query.exec();
+    if (ui->nameEdit->text().size() > 20) {
+        QMessageBox::warning(this, "提示", "用户名不能超过20个字符！");
+        ui->nameEdit->setFocus();
+        return;
+    }
 
-    // 3. 输入合法性校验
-    if (query.size() > 0) { // 用户名已存在
-        QMessageBox::warning(this, "Failed", "用户已存在，请重新输入！");
+    if (checkQuery.size() > 0) {
+        QMessageBox::warning(this, "提示", "用户已存在，请重新输入！");
         ui->nameEdit->clear();
         ui->nameEdit->setFocus();
-    } else if (ui->nameEdit->text().isEmpty()) { // 用户名为空
-        QMessageBox::warning(this, "Error", "用户名不能为空！");
-        ui->nameEdit->setFocus();
-    } else if (ui->nameEdit->text().size() > 20) { // 用户名过长
-        QMessageBox::warning(this, "Error", "用户名不能超过20个字符！");
-        ui->nameEdit->setFocus();
-    } else if (ui->passwdEdit->text().isEmpty()) { // 密码为空
-        QMessageBox::warning(this, "Wrong", "密码不能为空！");
-        ui->repasswdEdit->clear();
+        return;
+    }
+    
+    // 验证密码
+    if (ui->passwdEdit->text().isEmpty()) {
+        QMessageBox::warning(this, "提示", "密码不能为空！");
         ui->passwdEdit->setFocus();
-    } else if (ui->passwdEdit->text().size() > 20) { // 密码过长
-        QMessageBox::warning(this, "Wrong", "密码不能超过20个字符！");
-        ui->repasswdEdit->clear();
+        return;
+    }
+    
+    if (ui->passwdEdit->text().size() > 20) {
+        QMessageBox::warning(this, "提示", "密码不能超过20个字符！");
         ui->passwdEdit->setFocus();
-    } else if (ui->passwdEdit->text() != ui->repasswdEdit->text()) { // 两次密码不一致
-        QMessageBox::warning(this, "Wrong", "密码不一致，请重新输入！");
+        return;
+    }
+    
+    // 验证确认密码
+    if (ui->passwdEdit->text() != ui->repasswdEdit->text()) {
+        QMessageBox::warning(this, "提示", "密码不一致，请重新输入！");
         ui->passwdEdit->clear();
         ui->repasswdEdit->clear();
         ui->passwdEdit->setFocus();
-    } else if (ui->phoneEdit->text().size() > 11) { // 手机号过长
-        QMessageBox::warning(this, "Wrong", "手机号不能超过11个字符！");
+        return;
+    }
+    
+    // 验证手机号
+    if (ui->phoneEdit->text().size() > 11) {
+        QMessageBox::warning(this, "提示", "手机号不能超过11个字符！");
         ui->phoneEdit->setFocus();
-    } else {
-        // 4. 获取输入的用户信息
-        name = ui->nameEdit->text();
-        pwd = ui->passwdEdit->text();
-        phone = ui->phoneEdit->text();
-        major = ui->majorEdit->text();
-
-        // 5. 插入用户数据到数据库
-        query1.prepare("insert into user(name,passward,phone,major) values(?,?,?,?)");
-        query1.bindValue(0, name);    // 绑定用户名
-        query1.bindValue(1, pwd);     // 绑定密码
-        query1.bindValue(2, phone);   // 绑定手机号
-        query1.bindValue(3, major);   // 绑定专业
-
-        // 6. 执行插入并提示结果
-        if (!query1.exec()) {
-            QMessageBox::warning(this, "Failed", "注册失败！");
-        } else {
-            QMessageBox::information(this, "Success", "注册成功");
-        }
+        return;
     }
-}
-
-// 【删除用户】按钮点击事件
-void UserM::on_deleteButton_clicked()
-{
-    QSqlQuery query1;
-    name = ui->nameEdit->text(); // 获取要删除的用户名
-
-    // 1. 检查用户是否存在
-    query1.prepare("select * from user where name=?");
-    query1.bindValue(0, name);
-    query1.exec();
-
-    if (query1.first()) { // 存在该用户
-        QSqlQuery query;
-        // 2. 执行删除操作
-        query.prepare("delete from user where name=?");
-        query.bindValue(0, name);
-
-        if (query.exec()) {
-            QMessageBox::information(this, "Success", "删除成功");
-        }
-    } else { // 不存在该用户
-        QMessageBox::information(this, "Error", "用户不存在！");
-    }
-}
-
-// 【更新用户】按钮点击事件
-void UserM::on_updateButton_clicked()
-{
-    // 1. 获取更新的用户信息
-    pwd = ui->passwdEdit->text();
+    
+    // 获取输入的用户信息
     name = ui->nameEdit->text();
+    pwd = ui->passwdEdit->text();
     phone = ui->phoneEdit->text();
     major = ui->majorEdit->text();
+    
+    // 插入用户数据到数据库
+    QSqlQuery insertQuery;
+    insertQuery.prepare("INSERT INTO user(name, passward, phone, major) VALUES(?, ?, ?, ?)");
+    insertQuery.bindValue(0, name);
+    insertQuery.bindValue(1, pwd);
+    insertQuery.bindValue(2, phone);
+    insertQuery.bindValue(3, major);
+    
+    // 执行插入并提示结果
+    if (insertQuery.exec()) {
+        QMessageBox::information(this, "成功", "注册成功");
+    } else {
+        QMessageBox::warning(this, "失败", "注册失败：" + insertQuery.lastError().text());
+    }
+}
 
-    QSqlQuery query, query1;
-    // 2. 检查用户是否存在
-    query1.prepare("select * from user where name=?");
-    query1.bindValue(0, name);
-    query1.exec();
+/**
+ * @brief UserM::on_deleteButton_clicked - 删除用户按钮点击事件
+ * @details 验证输入，检查用户是否存在，执行删除用户操作
+ */
+void UserM::on_deleteButton_clicked()
+{
+    name = ui->nameEdit->text();
+    
+    if (name.isEmpty()) {
+        QMessageBox::warning(this, "提示", "请输入要删除的用户名！");
+        ui->nameEdit->setFocus();
+        return;
+    }
+    
+    // 检查用户是否存在
+    QSqlQuery checkQuery;
+    checkQuery.prepare("SELECT * FROM user WHERE name=?");
+    checkQuery.bindValue(0, name);
+    checkQuery.exec();
+    
+    if (!checkQuery.first()) {
+        QMessageBox::information(this, "提示", "用户不存在！");
+        return;
+    }
+    
+    // 执行删除操作
+    QSqlQuery deleteQuery;
+    deleteQuery.prepare("DELETE FROM user WHERE name=?");
+    deleteQuery.bindValue(0, name);
+    
+    if (deleteQuery.exec()) {
+        QMessageBox::information(this, "成功", "删除成功");
+    } else {
+        QMessageBox::warning(this, "失败", "删除失败：" + deleteQuery.lastError().text());
+    }
+}
 
-    if (query1.first()) { // 存在该用户
-        // 3. 执行更新操作
-        query.prepare("update user set passward=?,phone=?,major=? where name=?");
-        query.bindValue(0, pwd);     // 新密码
-        query.bindValue(1, phone);   // 新手机号
-        query.bindValue(2, major);   // 新专业
-        query.bindValue(3, name);    // 要更新的用户名
+/**
+ * @brief UserM::on_updateButton_clicked - 修改用户信息按钮点击事件
+ * @details 验证输入，检查用户是否存在，执行更新用户信息操作
+ */
+void UserM::on_updateButton_clicked()
+{
+    name = ui->nameEdit->text();
+    
+    if (name.isEmpty()) {
+        QMessageBox::warning(this, "提示", "请输入要更新的用户名！");
+        ui->nameEdit->setFocus();
+        return;
+    }
+    
+    // 检查用户是否存在
+    QSqlQuery checkQuery;
+    checkQuery.prepare("SELECT * FROM user WHERE name=?");
+    checkQuery.bindValue(0, name);
+    checkQuery.exec();
 
-        if (query.exec()) {
-            QMessageBox::information(this, "Success", "更新成功");
-        }
-    } else { // 不存在该用户
-        QMessageBox::information(this, "Error", "用户不存在！");
+    if (!checkQuery.first()) {
+        QMessageBox::information(this, "提示", "用户不存在！");
+        return;
+    }
+
+    // 获取更新的用户信息
+    pwd = ui->passwdEdit->text();
+    phone = ui->phoneEdit->text();
+    major = ui->majorEdit->text();
+    
+    // 执行更新操作
+    QSqlQuery updateQuery;
+    updateQuery.prepare("UPDATE user SET passward=?, phone=?, major=? WHERE name=?");
+    updateQuery.bindValue(0, pwd);
+    updateQuery.bindValue(1, phone);
+    updateQuery.bindValue(2, major);
+    updateQuery.bindValue(3, name);
+    
+    if (updateQuery.exec()) {
+        QMessageBox::information(this, "成功", "更新成功");
+    } else {
+        QMessageBox::warning(this, "失败", "更新失败：" + updateQuery.lastError().text());
     }
 }

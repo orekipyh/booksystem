@@ -1,0 +1,53 @@
+Day1：完成了connection.h，static函数可以直接定义在.h文件里，这样就省去了声明的步骤，一般用于初始化程序，连接数据库。在网上下载的文件由于Qt版本不一样，所以生成的.db文件位置也会不一样，所以运行测试的时候要确定好使用哪一个.db文件。ALT+回车可以自动定义类的成员函数。.pro文件要加上QT += sql gui core
+
+
+
+Day2：完成了dialog类，核心逻辑就是根据输入的用户名和密码判断是登录成功，还是登录失败，并弹出对应的窗口。library.db文件只会初始化一次，后续如果在代码里改了和library.db相关的语句，要删除掉.db再运行程序生成新的。此外record()不加参数返回的是空行，record(i)返回的是表的第i行数据。创建文件时选择Qt Widgets Designer Form Class，可以一次性创建.cpp.h.ui
+
+
+
+Day3：完成了mainwindow类的构造函数，初始化函数，注销函数。按钮的palette调色板的参数太多了，可以先调出一个颜色格式然后保存起来，后面的按钮直接加载就行。槽函数有不同的命名规则，对于public slots是doXX，对于private slots是on_XX_XX。
+
+
+
+Day4：完成了mainwindow类的借阅历史按钮的槽函数，stack图书管理类的构造，初始化，添加书籍(on_add_clicked)函数。on+下划线控件名下划线+信号名可以自动进行connect绑定。mainwindow里面之所以要用connect绑定是因为槽函数没有用on命名规则。
+
+
+
+Day5：完成了stack类的修补书籍，淘汰书籍函数。用户管理页面的构造、初始化、注册用户函数。出bug时可能是因为用的数据库错了(book库和record库)。warning和citical这两个QMessageBox本质上都是弹出对话框，但是严重程度不同，所以不同情况下的错误要用不同的QMessageBox
+
+
+
+Day6：完成了userm类的删除用户函数和修改用户函数。出现了报错D:\Qt\project\book_system_myversion\bookborrow.cpp:9: error: Member access into incomplete type 'Ui::Bookborrow'。一般来说是.cpp文件没有#include "ui_xxx.h"，加上之后关闭项目再重新打开就不会报错了。有些报错是Qt Creator编译器的缓存没有及时更新，重启一下Qt即可。
+
+但是我尝试了上述两种方法之后都不行，还在报错，且项目无法运行，排查过后发现，只要替换下bookborrow.ui文件就行了
+
+导致所有报错的核心原因可能是：使用的 Qt6 版本无法解析 GitHub 上原始项目中基于 Qt5 编写的`bookborrow.ui`文件里的`fontweight`旧标签，导致 UIC 工具无法生成`ui_bookborrow.h`，编译器仅能看到`Ui::Bookborrow`的前向声明而报 “不完整类型” 错误。至于为啥替换一份一模一样的.ui文件就解决报错了，我也不清楚🤷‍♀️
+
+QRadioButton是单个选中按钮，在这个项目中就是：当借书、还书、查阅这三个按钮有一个被选中，其余的两个按钮会取消选中，避免出现既借书又还书的情况。
+
+
+
+Day7：在开发的过程中又出现了报错，这次我把.ui文件里的<fontwidght><fontwidght>都删掉再重新编译，程序就能跑通了(Qt6和Qt5的版本编译是有些不兼容的,Qt6不会处理<fontwidght><fontwidght>)，但是报错仍然存在(因为Qt的Clang编译器是静态编译器，**打开.ui → Qt 触发 ui_xxx.h 重新生成（短暂空白）→ Clang 抓到这个空白状态 → 报错，且不会自动恢复**。)所以重启Qt，再.ui，.cpp依然会报错。但是不影响实际程序的运行，属于“假报错”。我靠这个Qt真tm恶心难用啊。![image-20260311142759664](C:\Users\27215\AppData\Roaming\Typora\typora-user-images\image-20260311142759664.png)
+
+这次完成了borrow类的时间更新函数，切换到借书页面、还书页面、查阅页面函数，图书搜索函数，显示搜索结果函数，选择搜索结果函数，借书按钮点击函数
+
+
+
+Day8：完成了bookborrow类的其余函数(选择搜索、信息填充……)，还有reg类的头文件和函数(登录，清空……)
+
+
+
+Day9：借助Trae优化了项目代码(版本兼容，重写注释，修复格式，错误等)。并在Trae上配置Qt的运行环境(在.pro文件开头加上serialport。在.pro文件夹下运行Remove-Item Makefile* -Force   Remove-Item build -Recurse -Force -ErrorAction SilentlyContinue。再运行C:\Windows\System32\cmd.exe /A /Q /K D:\Qt\6.5.3\mingw_64\bin\qtenv2.bat，这是mingw编译器的位置，最后运行.\release\book_system.exe即可)，成功跑通项目。另外还做了Git版本控制，把Trae介入之前的源码上传到了远程仓库(复习了Git相关的操作)
+
+
+
+Day10：重看了connection.h，dialog类，userM类，reg类的代码，优化了代码逻辑，加了些注释方便理解
+
+Day11：重看了stack类，mainwindow类，程序操作的逻辑一般是验证输入->操作数据库->分别处理不同情况的结果
+
+Day12：重看了borrow类(到显示图书搜索结果函数)，修复了管理员进入图书管理页面没有显示用户名的问题
+
+Day13：继续看完borrow类，修复了借书还书过程中显示书籍界面的显示不一致的问题
+
+Day14：看完了mainwindow类，做了下性能优化(清空表格有setrowcount0代替了)。至此完结！！！

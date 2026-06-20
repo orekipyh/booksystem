@@ -51,3 +51,5 @@ Day12：重看了borrow类(到显示图书搜索结果函数)，修复了管理�
 Day13：继续看完borrow类，修复了借书还书过程中显示书籍界面的显示不一致的问题
 
 Day14：看完了mainwindow类，做了下性能优化(清空表格有setrowcount0代替了)。至此完结！！！
+
+Day15：用Qt自带的工具生成了依赖，并用封包工具Enigma Virtual Box进行封包处理，生成了图书管理系统.exe文件夹。遇到了oreki用户无法登录的问题，把library.db放到项目依赖文件夹即可。.exe文件的图标懒得找了。
